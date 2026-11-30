@@ -1,0 +1,20 @@
+{
+  "cliVersion": "5.229.0",
+  "generatorName": "fernapi/fern-python-sdk",
+  "generatorVersion": "5.42.5",
+  "generatorConfig": {
+    "package_name": "dfs",
+    "client": {
+      "class_name": "DFSClient"
+    },
+    "pydantic_config": {
+      "skip_validation": true,
+      "union_naming": "v1"
+    },
+    "pyproject_python_version": "^3.10"
+  },
+  "originGitCommit": "23791a41afe603d97e4744526dbdb5e511c196aa",
+  "originGitCommitIsDirty": true,
+  "invokedBy": "manual",
+  "requestedVersion": "1.0.0"
+}
