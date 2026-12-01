@@ -6,7 +6,7 @@ license-files = ["LICENSE"]
 
 [tool.poetry]
 name = "dfs-sdk"
-version = "1.0.0"
+version = "2.0.0"
 description = ""
 readme = "README.md"
 authors = []
@@ -33,6 +33,9 @@ classifiers = [
 packages = [
     { include = "dfs", from = "src"}
 ]
+
+[tool.poetry.urls]
+Repository = 'https://github.com/fastspring-ddiestra/fastspring-python-sdk'
 
 [tool.poetry.dependencies]
 python = "^3.10"

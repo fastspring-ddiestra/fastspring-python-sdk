@@ -2465,7 +2465,7 @@ client.products.delete(
 </dl>
 </details>
 
-<details><summary><code>client.products.<a href="src/dfs/products/client.py#L261-L329">preview_tax</a>(...) -> TaxResponse</code></summary>
+<details><summary><code>client.products.<a href="src/dfs/products/client.py#L261-L327">preview_tax</a>(...) -> TaxResponse</code></summary>
 <dl>
 <dd>
 
@@ -2485,8 +2485,6 @@ Returns per-item details:
 Send requests as one or more country/currency groups:
 - U.S. groups: include `zip` at the **group level** to compute sales tax. If omitted, the response may return `taxRate: 0` and `taxPrice: 0`. ZIP is only supported at the group level.
 - Pricing:
-
-
   - Virtual/non-catalog items: `pricing.price` is required.
   - Catalog items: if `pricing.price` (or `price`) is provided, it overrides the catalog price for the preview.
 </dd>
@@ -3238,7 +3236,7 @@ client.quotes.cancel(
 </details>
 
 ## Returns
-<details><summary><code>client.returns.<a href="src/dfs/returns/client.py#L31-L84">create</a>(...) -> PostReturnsResponse</code></summary>
+<details><summary><code>client.returns.<a href="src/dfs/returns/client.py#L31-L82">create</a>(...) -> PostReturnsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3253,8 +3251,6 @@ client.quotes.cancel(
 Creates an order return request for full, partial, or combined refunds and returns processing details for each requested return.
 
 Use the **Examples** dropdown in the **Try It!** panel to select a request body:
-
-
 
   | Example           | Description                                                                                         |
   |-------------------|-----------------------------------------------------------------------------------------------------|
@@ -3331,7 +3327,7 @@ client.returns.create(
 </dl>
 </details>
 
-<details><summary><code>client.returns.<a href="src/dfs/returns/client.py#L86-L118">retrieve</a>(...) -> GetReturnsResponse</code></summary>
+<details><summary><code>client.returns.<a href="src/dfs/returns/client.py#L84-L116">retrieve</a>(...) -> GetReturnsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3788,7 +3784,7 @@ client.subscriptions.estimate(
 </dl>
 </details>
 
-<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L306-L397">transfer</a>(...) -> TransferSubscriptionSuccessResponse</code></summary>
+<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L306-L393">transfer</a>(...) -> TransferSubscriptionSuccessResponse</code></summary>
 <dl>
 <dd>
 
@@ -3802,15 +3798,11 @@ client.subscriptions.estimate(
 
 Transfers up to 20 subscriptions from a source account to a target account within the same `siteId`.
 
-
-
   - `sourceAccountId` and `targetAccountId` (if provided) must reference the same `siteId`.
   - A maximum of 20 subscriptions can be transferred per request.
 
 
 In the “Try It!” panel, open the **EXAMPLES** dropdown to select a request example:
-
-
 
   | **Request example**             | **When to use it**                                                                                          |
   | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -3924,7 +3916,7 @@ client.subscriptions.transfer(
 </dl>
 </details>
 
-<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L399-L483">retrieve</a>(...) -> GetASubscriptionResponse</code></summary>
+<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L395-L479">retrieve</a>(...) -> GetASubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -4062,7 +4054,7 @@ Must be used with the `begin` and `end` parameters.
 </dl>
 </details>
 
-<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L485-L529">cancel</a>(...) -> CancelSubscriptionResponse</code></summary>
+<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L481-L525">cancel</a>(...) -> CancelSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -4149,7 +4141,7 @@ Defines when the subscription cancellation should occur:
 </dl>
 </details>
 
-<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L531-L568">list_entries</a>(...) -> SubscriptionEntriesResponse</code></summary>
+<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L527-L564">list_entries</a>(...) -> SubscriptionEntriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -4228,7 +4220,7 @@ client.subscriptions.list_entries(
 </dl>
 </details>
 
-<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L570-L616">rebill</a>(...) -> ChargeSubscriptionResponse</code></summary>
+<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L566-L612">rebill</a>(...) -> ChargeSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -4313,7 +4305,7 @@ client.subscriptions.rebill(
 </dl>
 </details>
 
-<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L618-L658">pause</a>(...) -> PauseSubscriptionResponse</code></summary>
+<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L614-L654">pause</a>(...) -> PauseSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -4398,7 +4390,7 @@ client.subscriptions.pause(
 </dl>
 </details>
 
-<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L660-L694">resume</a>(...) -> ResumeSubscriptionResponse</code></summary>
+<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L656-L690">resume</a>(...) -> ResumeSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -4474,7 +4466,7 @@ client.subscriptions.resume(
 </dl>
 </details>
 
-<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L696-L736">convert</a>(...) -> ConvertExpiredTrialWithoutPaymentMethodResponse</code></summary>
+<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L692-L732">convert</a>(...) -> ConvertExpiredTrialWithoutPaymentMethodResponse</code></summary>
 <dl>
 <dd>
 
@@ -4556,7 +4548,7 @@ client.subscriptions.convert(
 </dl>
 </details>
 
-<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L738-L783">list_history</a>(...) -> SubscriptionHistoryResponse</code></summary>
+<details><summary><code>client.subscriptions.<a href="src/dfs/subscriptions/client.py#L734-L779">list_history</a>(...) -> SubscriptionHistoryResponse</code></summary>
 <dl>
 <dd>
 
@@ -6781,7 +6773,7 @@ client.subscriptions.proforma_invoice.retrieve(
 </details>
 
 ## Subscriptions CancelSurvey
-<details><summary><code>client.subscriptions.cancel_survey.<a href="src/dfs/subscriptions/cancel_survey/client.py#L34-L76">retrieve</a>(...) -> RetrieveCancelSurveyResponse</code></summary>
+<details><summary><code>client.subscriptions.cancel_survey.<a href="src/dfs/subscriptions/cancel_survey/client.py#L34-L76">retrieve</a>(...) -> CancelSurveyResponse</code></summary>
 <dl>
 <dd>
 

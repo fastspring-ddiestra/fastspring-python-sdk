@@ -9,7 +9,7 @@ from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 
 
-class UpdateProductsResponseProductsItem(UncheckedBaseModel):
+class CreateOrUpdateProductsResponseProductsItem(UncheckedBaseModel):
     product: typing.Optional[str] = pydantic.Field(default=None)
     """
     The product identifier.
@@ -17,16 +17,31 @@ class UpdateProductsResponseProductsItem(UncheckedBaseModel):
 
     action: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The action performed on the product.
+    The action performed on the product, `product.create` or `product.update`.
+    """
+
+    created_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="created.id"),
+        pydantic.Field(
+            alias="created.id",
+            description="The unique identifier of the product. Present when `action` is `product.create`.",
+        ),
+    ] = None
+    """
+    The unique identifier of the product. Present when `action` is `product.create`.
     """
 
     updated_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="updated.id"),
-        pydantic.Field(alias="updated.id", description="The unique identifier for the updated product."),
+        pydantic.Field(
+            alias="updated.id",
+            description="The unique identifier of the product. Present when `action` is `product.update`.",
+        ),
     ] = None
     """
-    The unique identifier for the updated product.
+    The unique identifier of the product. Present when `action` is `product.update`.
     """
 
     result: typing.Optional[str] = pydantic.Field(default=None)

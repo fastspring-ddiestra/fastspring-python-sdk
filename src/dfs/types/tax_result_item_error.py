@@ -5,17 +5,16 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
-from .tax_result_item_error_error import TaxResultItemErrorError
 
 
 class TaxResultItemError(UncheckedBaseModel):
     """
-    Error result for an item that could not be evaluated.
+    Error payload when previewing the item failed. Present only on items that could not be evaluated.
     """
 
-    error: typing.Optional[TaxResultItemErrorError] = pydantic.Field(default=None)
+    message: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Error payload when previewing the item failed.
+    Human-readable error message.
     """
 
     if IS_PYDANTIC_V2:

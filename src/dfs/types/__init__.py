@@ -25,13 +25,10 @@ if typing.TYPE_CHECKING:
     from .cancel_reason_name import CancelReasonName
     from .cancel_subscription_response import CancelSubscriptionResponse
     from .cancel_subscription_response_subscriptions_item import CancelSubscriptionResponseSubscriptionsItem
-    from .cancel_survey_reasons_response import CancelSurveyReasonsResponse
-    from .cancel_survey_reasons_response_subscription import CancelSurveyReasonsResponseSubscription
-    from .cancel_survey_reasons_response_subscription_product import CancelSurveyReasonsResponseSubscriptionProduct
     from .cancel_survey_record import CancelSurveyRecord
-    from .cancel_survey_recorded_response import CancelSurveyRecordedResponse
-    from .cancel_survey_recorded_response_subscription import CancelSurveyRecordedResponseSubscription
-    from .cancel_survey_recorded_response_subscription_product import CancelSurveyRecordedResponseSubscriptionProduct
+    from .cancel_survey_response import CancelSurveyResponse
+    from .cancel_survey_response_subscription import CancelSurveyResponseSubscription
+    from .cancel_survey_response_subscription_product import CancelSurveyResponseSubscriptionProduct
     from .charge_subscription_error_response import ChargeSubscriptionErrorResponse
     from .charge_subscription_error_response_subscriptions_item import ChargeSubscriptionErrorResponseSubscriptionsItem
     from .charge_subscription_error_response_subscriptions_item_error import (
@@ -65,8 +62,8 @@ if typing.TYPE_CHECKING:
     from .coupon_response import CouponResponse
     from .coupon_response_available import CouponResponseAvailable
     from .create_one_account_response import CreateOneAccountResponse
-    from .create_products_response import CreateProductsResponse
-    from .create_products_response_products_item import CreateProductsResponseProductsItem
+    from .create_or_update_products_response import CreateOrUpdateProductsResponse
+    from .create_or_update_products_response_products_item import CreateOrUpdateProductsResponseProductsItem
     from .createorupdate_product_offers_error import CreateorupdateProductOffersError
     from .createorupdate_product_offers_error_error import CreateorupdateProductOffersErrorError
     from .delete_codes_success_response import DeleteCodesSuccessResponse
@@ -563,10 +560,8 @@ if typing.TYPE_CHECKING:
     from .tax_group_item_pricing import TaxGroupItemPricing
     from .tax_response import TaxResponse
     from .tax_result import TaxResult
+    from .tax_result_item import TaxResultItem
     from .tax_result_item_error import TaxResultItemError
-    from .tax_result_item_error_error import TaxResultItemErrorError
-    from .tax_result_item_success import TaxResultItemSuccess
-    from .tax_result_items_item import TaxResultItemsItem
     from .transfer_subscription_success_response import TransferSubscriptionSuccessResponse
     from .transfer_subscription_success_response_failed_subscriptions_item import (
         TransferSubscriptionSuccessResponseFailedSubscriptionsItem,
@@ -580,8 +575,6 @@ if typing.TYPE_CHECKING:
     from .update_order_tags_error400not_valid_orders_item_error import UpdateOrderTagsError400NotValidOrdersItemError
     from .update_order_tags_response import UpdateOrderTagsResponse
     from .update_order_tags_response_orders_item import UpdateOrderTagsResponseOrdersItem
-    from .update_products_response import UpdateProductsResponse
-    from .update_products_response_products_item import UpdateProductsResponseProductsItem
     from .update_subscription_response import UpdateSubscriptionResponse
     from .update_subscription_response_subscriptions_item import UpdateSubscriptionResponseSubscriptionsItem
     from .update_subscription_response_subscriptions_item_proration import (
@@ -624,13 +617,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CancelReasonName": ".cancel_reason_name",
     "CancelSubscriptionResponse": ".cancel_subscription_response",
     "CancelSubscriptionResponseSubscriptionsItem": ".cancel_subscription_response_subscriptions_item",
-    "CancelSurveyReasonsResponse": ".cancel_survey_reasons_response",
-    "CancelSurveyReasonsResponseSubscription": ".cancel_survey_reasons_response_subscription",
-    "CancelSurveyReasonsResponseSubscriptionProduct": ".cancel_survey_reasons_response_subscription_product",
     "CancelSurveyRecord": ".cancel_survey_record",
-    "CancelSurveyRecordedResponse": ".cancel_survey_recorded_response",
-    "CancelSurveyRecordedResponseSubscription": ".cancel_survey_recorded_response_subscription",
-    "CancelSurveyRecordedResponseSubscriptionProduct": ".cancel_survey_recorded_response_subscription_product",
+    "CancelSurveyResponse": ".cancel_survey_response",
+    "CancelSurveyResponseSubscription": ".cancel_survey_response_subscription",
+    "CancelSurveyResponseSubscriptionProduct": ".cancel_survey_response_subscription_product",
     "ChargeSubscriptionErrorResponse": ".charge_subscription_error_response",
     "ChargeSubscriptionErrorResponseSubscriptionsItem": ".charge_subscription_error_response_subscriptions_item",
     "ChargeSubscriptionErrorResponseSubscriptionsItemError": ".charge_subscription_error_response_subscriptions_item_error",
@@ -658,8 +648,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CouponResponse": ".coupon_response",
     "CouponResponseAvailable": ".coupon_response_available",
     "CreateOneAccountResponse": ".create_one_account_response",
-    "CreateProductsResponse": ".create_products_response",
-    "CreateProductsResponseProductsItem": ".create_products_response_products_item",
+    "CreateOrUpdateProductsResponse": ".create_or_update_products_response",
+    "CreateOrUpdateProductsResponseProductsItem": ".create_or_update_products_response_products_item",
     "CreateorupdateProductOffersError": ".createorupdate_product_offers_error",
     "CreateorupdateProductOffersErrorError": ".createorupdate_product_offers_error_error",
     "DeleteCodesSuccessResponse": ".delete_codes_success_response",
@@ -1008,10 +998,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TaxGroupItemPricing": ".tax_group_item_pricing",
     "TaxResponse": ".tax_response",
     "TaxResult": ".tax_result",
+    "TaxResultItem": ".tax_result_item",
     "TaxResultItemError": ".tax_result_item_error",
-    "TaxResultItemErrorError": ".tax_result_item_error_error",
-    "TaxResultItemSuccess": ".tax_result_item_success",
-    "TaxResultItemsItem": ".tax_result_items_item",
     "TransferSubscriptionSuccessResponse": ".transfer_subscription_success_response",
     "TransferSubscriptionSuccessResponseFailedSubscriptionsItem": ".transfer_subscription_success_response_failed_subscriptions_item",
     "UpdateOneAccountResponse": ".update_one_account_response",
@@ -1023,8 +1011,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateOrderTagsError400NotValidOrdersItemError": ".update_order_tags_error400not_valid_orders_item_error",
     "UpdateOrderTagsResponse": ".update_order_tags_response",
     "UpdateOrderTagsResponseOrdersItem": ".update_order_tags_response_orders_item",
-    "UpdateProductsResponse": ".update_products_response",
-    "UpdateProductsResponseProductsItem": ".update_products_response_products_item",
     "UpdateSubscriptionResponse": ".update_subscription_response",
     "UpdateSubscriptionResponseSubscriptionsItem": ".update_subscription_response_subscriptions_item",
     "UpdateSubscriptionResponseSubscriptionsItemProration": ".update_subscription_response_subscriptions_item_proration",
@@ -1079,13 +1065,10 @@ __all__ = [
     "CancelReasonName",
     "CancelSubscriptionResponse",
     "CancelSubscriptionResponseSubscriptionsItem",
-    "CancelSurveyReasonsResponse",
-    "CancelSurveyReasonsResponseSubscription",
-    "CancelSurveyReasonsResponseSubscriptionProduct",
     "CancelSurveyRecord",
-    "CancelSurveyRecordedResponse",
-    "CancelSurveyRecordedResponseSubscription",
-    "CancelSurveyRecordedResponseSubscriptionProduct",
+    "CancelSurveyResponse",
+    "CancelSurveyResponseSubscription",
+    "CancelSurveyResponseSubscriptionProduct",
     "ChargeSubscriptionErrorResponse",
     "ChargeSubscriptionErrorResponseSubscriptionsItem",
     "ChargeSubscriptionErrorResponseSubscriptionsItemError",
@@ -1113,8 +1096,8 @@ __all__ = [
     "CouponResponse",
     "CouponResponseAvailable",
     "CreateOneAccountResponse",
-    "CreateProductsResponse",
-    "CreateProductsResponseProductsItem",
+    "CreateOrUpdateProductsResponse",
+    "CreateOrUpdateProductsResponseProductsItem",
     "CreateorupdateProductOffersError",
     "CreateorupdateProductOffersErrorError",
     "DeleteCodesSuccessResponse",
@@ -1463,10 +1446,8 @@ __all__ = [
     "TaxGroupItemPricing",
     "TaxResponse",
     "TaxResult",
+    "TaxResultItem",
     "TaxResultItemError",
-    "TaxResultItemErrorError",
-    "TaxResultItemSuccess",
-    "TaxResultItemsItem",
     "TransferSubscriptionSuccessResponse",
     "TransferSubscriptionSuccessResponseFailedSubscriptionsItem",
     "UpdateOneAccountResponse",
@@ -1478,8 +1459,6 @@ __all__ = [
     "UpdateOrderTagsError400NotValidOrdersItemError",
     "UpdateOrderTagsResponse",
     "UpdateOrderTagsResponseOrdersItem",
-    "UpdateProductsResponse",
-    "UpdateProductsResponseProductsItem",
     "UpdateSubscriptionResponse",
     "UpdateSubscriptionResponseSubscriptionsItem",
     "UpdateSubscriptionResponseSubscriptionsItemProration",

@@ -6,7 +6,7 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .types import RetrieveCancelSurveyRequestLang, RetrieveCancelSurveyResponse
+    from .types import RetrieveCancelSurveyRequestLang
     from . import response
     from .response import (
         CreateResponseRequestCancelSurvey,
@@ -34,7 +34,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "QueryResponseResponse": ".response",
     "QueryResponseResponseSurveysItem": ".response",
     "RetrieveCancelSurveyRequestLang": ".types",
-    "RetrieveCancelSurveyResponse": ".types",
     "response": ".response",
 }
 
@@ -73,6 +72,5 @@ __all__ = [
     "QueryResponseResponse",
     "QueryResponseResponseSurveysItem",
     "RetrieveCancelSurveyRequestLang",
-    "RetrieveCancelSurveyResponse",
     "response",
 ]

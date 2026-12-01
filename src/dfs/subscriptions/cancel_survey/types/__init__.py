@@ -7,11 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .retrieve_cancel_survey_request_lang import RetrieveCancelSurveyRequestLang
-    from .retrieve_cancel_survey_response import RetrieveCancelSurveyResponse
-_dynamic_imports: typing.Dict[str, str] = {
-    "RetrieveCancelSurveyRequestLang": ".retrieve_cancel_survey_request_lang",
-    "RetrieveCancelSurveyResponse": ".retrieve_cancel_survey_response",
-}
+_dynamic_imports: typing.Dict[str, str] = {"RetrieveCancelSurveyRequestLang": ".retrieve_cancel_survey_request_lang"}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -35,4 +31,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["RetrieveCancelSurveyRequestLang", "RetrieveCancelSurveyResponse"]
+__all__ = ["RetrieveCancelSurveyRequestLang"]

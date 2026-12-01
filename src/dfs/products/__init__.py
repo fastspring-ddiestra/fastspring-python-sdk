@@ -7,7 +7,6 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
-        CreateOrUpdateProductsResponse,
         CreateoneormorenewproductsRequestProductsItem,
         CreateoneormorenewproductsRequestProductsItemAttributes,
         CreateoneormorenewproductsRequestProductsItemBadge,
@@ -42,7 +41,6 @@ if typing.TYPE_CHECKING:
         RetrieveOffersRequestType,
     )
 _dynamic_imports: typing.Dict[str, str] = {
-    "CreateOrUpdateProductsResponse": ".types",
     "CreateoneormorenewproductsRequestProductsItem": ".types",
     "CreateoneormorenewproductsRequestProductsItemAttributes": ".types",
     "CreateoneormorenewproductsRequestProductsItemBadge": ".types",
@@ -99,7 +97,6 @@ def __dir__():
 
 
 __all__ = [
-    "CreateOrUpdateProductsResponse",
     "CreateoneormorenewproductsRequestProductsItem",
     "CreateoneormorenewproductsRequestProductsItemAttributes",
     "CreateoneormorenewproductsRequestProductsItemBadge",

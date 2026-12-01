@@ -13,8 +13,8 @@ from ...core.unchecked_base_model import construct_type
 from ...errors.internal_server_error import InternalServerError
 from ...errors.too_many_requests_error import TooManyRequestsError
 from ...errors.unauthorized_error import UnauthorizedError
+from ...types.cancel_survey_response import CancelSurveyResponse
 from .types.retrieve_cancel_survey_request_lang import RetrieveCancelSurveyRequestLang
-from .types.retrieve_cancel_survey_response import RetrieveCancelSurveyResponse
 from pydantic import ValidationError
 
 
@@ -28,7 +28,7 @@ class RawCancelSurveyClient:
         *,
         lang: typing.Optional[RetrieveCancelSurveyRequestLang] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[RetrieveCancelSurveyResponse]:
+    ) -> HttpResponse[CancelSurveyResponse]:
         """
         Retrieves the cancel survey state for a specific `subscriptionId`.
         - If the subscription is **active**, returns the full list of cancel reasons for display.
@@ -48,7 +48,7 @@ class RawCancelSurveyClient:
 
         Returns
         -------
-        HttpResponse[RetrieveCancelSurveyResponse]
+        HttpResponse[CancelSurveyResponse]
             OK
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -62,9 +62,9 @@ class RawCancelSurveyClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RetrieveCancelSurveyResponse,
+                    CancelSurveyResponse,
                     construct_type(
-                        type_=RetrieveCancelSurveyResponse,  # type: ignore
+                        type_=CancelSurveyResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -122,7 +122,7 @@ class AsyncRawCancelSurveyClient:
         *,
         lang: typing.Optional[RetrieveCancelSurveyRequestLang] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[RetrieveCancelSurveyResponse]:
+    ) -> AsyncHttpResponse[CancelSurveyResponse]:
         """
         Retrieves the cancel survey state for a specific `subscriptionId`.
         - If the subscription is **active**, returns the full list of cancel reasons for display.
@@ -142,7 +142,7 @@ class AsyncRawCancelSurveyClient:
 
         Returns
         -------
-        AsyncHttpResponse[RetrieveCancelSurveyResponse]
+        AsyncHttpResponse[CancelSurveyResponse]
             OK
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -156,9 +156,9 @@ class AsyncRawCancelSurveyClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RetrieveCancelSurveyResponse,
+                    CancelSurveyResponse,
                     construct_type(
-                        type_=RetrieveCancelSurveyResponse,  # type: ignore
+                        type_=CancelSurveyResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

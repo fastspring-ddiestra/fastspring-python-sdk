@@ -5,14 +5,16 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
-from .update_products_response_products_item import UpdateProductsResponseProductsItem
+from .create_or_update_products_response_products_item import CreateOrUpdateProductsResponseProductsItem
 
 
-class UpdateProductsResponse(UncheckedBaseModel):
-    products: typing.Optional[typing.List[UpdateProductsResponseProductsItem]] = pydantic.Field(default=None)
+class CreateOrUpdateProductsResponse(UncheckedBaseModel):
     """
-    List of products with their update status.
+    One entry per product in the request. Each product is created or updated independently, so a
+    single response can mix created and updated products: check `action` on each entry.
     """
+
+    products: typing.Optional[typing.List[CreateOrUpdateProductsResponseProductsItem]] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -7,22 +7,24 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .cancel_survey_response_subscription_product import CancelSurveyResponseSubscriptionProduct
 
 
-class CancelSurveyReasonsResponseSubscriptionProduct(UncheckedBaseModel):
-    path: typing.Optional[str] = pydantic.Field(default=None)
+class CancelSurveyResponseSubscription(UncheckedBaseModel):
     """
-    Unique identifier to reference a specific product, also known as the product path ID.
+    Subscription and product metadata.
     """
 
-    display_name: typing_extensions.Annotated[
+    subscription_id: typing_extensions.Annotated[
         typing.Optional[str],
-        FieldMetadata(alias="displayName"),
-        pydantic.Field(alias="displayName", description="Display name of the product."),
+        FieldMetadata(alias="subscriptionId"),
+        pydantic.Field(alias="subscriptionId", description="Unique identifier of the subscription."),
     ] = None
     """
-    Display name of the product.
+    Unique identifier of the subscription.
     """
+
+    product: typing.Optional[CancelSurveyResponseSubscriptionProduct] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -39,8 +39,6 @@ class RawReturnsClient:
 
         Use the **Examples** dropdown in the **Try It!** panel to select a request body:
 
-
-
           | Example           | Description                                                                                         |
           |-------------------|-----------------------------------------------------------------------------------------------------|
           | **Full return**   | Submits a full refund for the specified order, returning 100% of its value without item‑level details. |
@@ -227,8 +225,6 @@ class AsyncRawReturnsClient:
         Creates an order return request for full, partial, or combined refunds and returns processing details for each requested return.
 
         Use the **Examples** dropdown in the **Try It!** panel to select a request body:
-
-
 
           | Example           | Description                                                                                         |
           |-------------------|-----------------------------------------------------------------------------------------------------|

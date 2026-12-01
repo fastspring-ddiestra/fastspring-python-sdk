@@ -7,7 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
-from .tax_result_items_item import TaxResultItemsItem
+from .tax_result_item import TaxResultItem
 
 
 class TaxResult(UncheckedBaseModel):
@@ -41,7 +41,7 @@ class TaxResult(UncheckedBaseModel):
     Number of items evaluated in this group (pre-pagination).
     """
 
-    items: typing.Optional[typing.List[TaxResultItemsItem]] = pydantic.Field(default=None)
+    items: typing.Optional[typing.List[TaxResultItem]] = pydantic.Field(default=None)
     """
     One entry per requested item (aligned to the input order within the group).
     """
