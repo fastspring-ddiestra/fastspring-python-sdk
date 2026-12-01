@@ -9,7 +9,7 @@ from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 
 
-class CancelSurveyRecordedResponseSubscriptionProduct(UncheckedBaseModel):
+class CancelSurveyResponseSubscriptionProduct(UncheckedBaseModel):
     path: typing.Optional[str] = pydantic.Field(default=None)
     """
     Unique identifier to reference a specific product, also known as the product path ID.

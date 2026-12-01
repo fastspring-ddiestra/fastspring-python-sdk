@@ -6,9 +6,9 @@ import typing
 
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
+from ...types.cancel_survey_response import CancelSurveyResponse
 from .raw_client import AsyncRawCancelSurveyClient, RawCancelSurveyClient
 from .types.retrieve_cancel_survey_request_lang import RetrieveCancelSurveyRequestLang
-from .types.retrieve_cancel_survey_response import RetrieveCancelSurveyResponse
 
 if typing.TYPE_CHECKING:
     from .response.client import AsyncResponseClient, ResponseClient
@@ -37,7 +37,7 @@ class CancelSurveyClient:
         *,
         lang: typing.Optional[RetrieveCancelSurveyRequestLang] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> RetrieveCancelSurveyResponse:
+    ) -> CancelSurveyResponse:
         """
         Retrieves the cancel survey state for a specific `subscriptionId`.
         - If the subscription is **active**, returns the full list of cancel reasons for display.
@@ -57,7 +57,7 @@ class CancelSurveyClient:
 
         Returns
         -------
-        RetrieveCancelSurveyResponse
+        CancelSurveyResponse
             OK
 
         Examples
@@ -107,7 +107,7 @@ class AsyncCancelSurveyClient:
         *,
         lang: typing.Optional[RetrieveCancelSurveyRequestLang] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> RetrieveCancelSurveyResponse:
+    ) -> CancelSurveyResponse:
         """
         Retrieves the cancel survey state for a specific `subscriptionId`.
         - If the subscription is **active**, returns the full list of cancel reasons for display.
@@ -127,7 +127,7 @@ class AsyncCancelSurveyClient:
 
         Returns
         -------
-        RetrieveCancelSurveyResponse
+        CancelSurveyResponse
             OK
 
         Examples

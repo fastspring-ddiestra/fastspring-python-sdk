@@ -426,15 +426,11 @@ class RawSubscriptionsClient:
         """
         Transfers up to 20 subscriptions from a source account to a target account within the same `siteId`.
 
-
-
           - `sourceAccountId` and `targetAccountId` (if provided) must reference the same `siteId`.
           - A maximum of 20 subscriptions can be transferred per request.
 
 
         In the “Try It!” panel, open the **EXAMPLES** dropdown to select a request example:
-
-
 
           | **Request example**             | **When to use it**                                                                                          |
           | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -1709,15 +1705,11 @@ class AsyncRawSubscriptionsClient:
         """
         Transfers up to 20 subscriptions from a source account to a target account within the same `siteId`.
 
-
-
           - `sourceAccountId` and `targetAccountId` (if provided) must reference the same `siteId`.
           - A maximum of 20 subscriptions can be transferred per request.
 
 
         In the “Try It!” panel, open the **EXAMPLES** dropdown to select a request example:
-
-
 
           | **Request example**             | **When to use it**                                                                                          |
           | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |

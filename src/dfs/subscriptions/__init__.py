@@ -33,7 +33,7 @@ if typing.TYPE_CHECKING:
         UpdateSubscriptionsRequestSubscriptionsItemPricingPrice,
     )
     from . import cancel_survey, coterm, proforma_invoice
-    from .cancel_survey import RetrieveCancelSurveyRequestLang, RetrieveCancelSurveyResponse
+    from .cancel_survey import RetrieveCancelSurveyRequestLang
     from .coterm import CreateCoTermGroupRequestCoTermGroup, UpdateCoTermGroupRequestAction
     from .proforma_invoice import (
         CreateProformaInvoiceRequestLanguage,
@@ -59,7 +59,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListSubscriptionsRequestScope": ".types",
     "ListSubscriptionsRequestStatus": ".types",
     "RetrieveCancelSurveyRequestLang": ".cancel_survey",
-    "RetrieveCancelSurveyResponse": ".cancel_survey",
     "RetrieveProformaInvoiceRequestLang": ".proforma_invoice",
     "RetrieveSubscriptionsRequestEvent": ".types",
     "RetrieveSubscriptionsRequestScope": ".types",
@@ -119,7 +118,6 @@ __all__ = [
     "ListSubscriptionsRequestScope",
     "ListSubscriptionsRequestStatus",
     "RetrieveCancelSurveyRequestLang",
-    "RetrieveCancelSurveyResponse",
     "RetrieveProformaInvoiceRequestLang",
     "RetrieveSubscriptionsRequestEvent",
     "RetrieveSubscriptionsRequestScope",

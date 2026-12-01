@@ -15,12 +15,12 @@ from ..errors.bad_request_error import BadRequestError
 from ..errors.internal_server_error import InternalServerError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
+from ..types.create_or_update_products_response import CreateOrUpdateProductsResponse
 from ..types.delete_product_success_response import DeleteProductSuccessResponse
 from ..types.get_all_products import GetAllProducts
 from ..types.get_products_by_pth import GetProductsByPth
 from ..types.tax_group import TaxGroup
 from ..types.tax_response import TaxResponse
-from .types.create_or_update_products_response import CreateOrUpdateProductsResponse
 from .types.createoneormorenewproducts_request_products_item import CreateoneormorenewproductsRequestProductsItem
 from pydantic import ValidationError
 
@@ -374,8 +374,6 @@ class RawProductsClient:
         Send requests as one or more country/currency groups:
         - U.S. groups: include `zip` at the **group level** to compute sales tax. If omitted, the response may return `taxRate: 0` and `taxPrice: 0`. ZIP is only supported at the group level.
         - Pricing:
-
-
           - Virtual/non-catalog items: `pricing.price` is required.
           - Catalog items: if `pricing.price` (or `price`) is provided, it overrides the catalog price for the preview.
 
@@ -826,8 +824,6 @@ class AsyncRawProductsClient:
         Send requests as one or more country/currency groups:
         - U.S. groups: include `zip` at the **group level** to compute sales tax. If omitted, the response may return `taxRate: 0` and `taxPrice: 0`. ZIP is only supported at the group level.
         - Pricing:
-
-
           - Virtual/non-catalog items: `pricing.price` is required.
           - Catalog items: if `pricing.price` (or `price`) is provided, it overrides the catalog price for the preview.
 

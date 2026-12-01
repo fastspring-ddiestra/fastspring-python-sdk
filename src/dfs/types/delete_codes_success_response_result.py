@@ -2,4 +2,4 @@
 
 import typing
 
-DeleteCodesSuccessResponseResult = typing.Union[typing.Literal["success"], typing.Any]
+DeleteCodesSuccessResponseResult = typing.Union[typing.Literal["success", "error"], typing.Any]

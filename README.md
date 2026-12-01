@@ -1,7 +1,7 @@
 # Fastspring Python Library
 
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Fastspring%2FPython)
-[![pypi](https://img.shields.io/pypi/v/dfs)](https://pypi.python.org/pypi/dfs)
+[![pypi](https://img.shields.io/pypi/v/dfs-sdk)](https://pypi.python.org/pypi/dfs-sdk)
 
 The Fastspring Python library provides convenient access to the Fastspring APIs from Python.
 
@@ -23,7 +23,7 @@ The Fastspring Python library provides convenient access to the Fastspring APIs 
 ## Installation
 
 ```sh
-pip install dfs
+pip install dfs-sdk
 ```
 
 ## Reference

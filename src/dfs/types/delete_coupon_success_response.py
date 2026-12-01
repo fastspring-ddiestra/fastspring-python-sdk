@@ -21,7 +21,13 @@ class DeleteCouponSuccessResponse(UncheckedBaseModel):
 
     result: typing.Optional[DeleteCouponSuccessResponseResult] = pydantic.Field(default=None)
     """
-    Indicates the operation succeeded.
+    `success`, or `error` when the operation failed. These errors return `200 OK` with the
+    reason in `error`: always check `result`.
+    """
+
+    error: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why the operation failed. Present only when `result` is `error`.
     """
 
     if IS_PYDANTIC_V2:

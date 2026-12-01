@@ -6,13 +6,13 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.create_or_update_products_response import CreateOrUpdateProductsResponse
 from ..types.delete_product_success_response import DeleteProductSuccessResponse
 from ..types.get_all_products import GetAllProducts
 from ..types.get_products_by_pth import GetProductsByPth
 from ..types.tax_group import TaxGroup
 from ..types.tax_response import TaxResponse
 from .raw_client import AsyncRawProductsClient, RawProductsClient
-from .types.create_or_update_products_response import CreateOrUpdateProductsResponse
 from .types.createoneormorenewproducts_request_products_item import CreateoneormorenewproductsRequestProductsItem
 
 if typing.TYPE_CHECKING:
@@ -275,8 +275,6 @@ class ProductsClient:
         Send requests as one or more country/currency groups:
         - U.S. groups: include `zip` at the **group level** to compute sales tax. If omitted, the response may return `taxRate: 0` and `taxPrice: 0`. ZIP is only supported at the group level.
         - Pricing:
-
-
           - Virtual/non-catalog items: `pricing.price` is required.
           - Catalog items: if `pricing.price` (or `price`) is provided, it overrides the catalog price for the preview.
 
@@ -630,8 +628,6 @@ class AsyncProductsClient:
         Send requests as one or more country/currency groups:
         - U.S. groups: include `zip` at the **group level** to compute sales tax. If omitted, the response may return `taxRate: 0` and `taxPrice: 0`. ZIP is only supported at the group level.
         - Pricing:
-
-
           - Virtual/non-catalog items: `pricing.price` is required.
           - Catalog items: if `pricing.price` (or `price`) is provided, it overrides the catalog price for the preview.
 

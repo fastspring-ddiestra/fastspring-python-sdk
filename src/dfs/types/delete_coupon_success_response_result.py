@@ -2,4 +2,4 @@
 
 import typing
 
-DeleteCouponSuccessResponseResult = typing.Union[typing.Literal["success"], typing.Any]
+DeleteCouponSuccessResponseResult = typing.Union[typing.Literal["success", "error"], typing.Any]

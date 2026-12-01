@@ -9,11 +9,13 @@ from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .product_total import ProductTotal
 from .tax_detail import TaxDetail
+from .tax_result_item_error import TaxResultItemError
 
 
-class TaxResultItemSuccess(UncheckedBaseModel):
+class TaxResultItem(UncheckedBaseModel):
     """
-    Successful per-item preview result.
+    Per-item preview result. An item that was evaluated has `productPath`, the prices and `tax`;
+    an item that could not be evaluated has only `error`.
     """
 
     product_path: typing_extensions.Annotated[
@@ -50,6 +52,10 @@ class TaxResultItemSuccess(UncheckedBaseModel):
     product_total: typing_extensions.Annotated[
         typing.Optional[ProductTotal], FieldMetadata(alias="productTotal"), pydantic.Field(alias="productTotal")
     ] = None
+    error: typing.Optional[TaxResultItemError] = pydantic.Field(default=None)
+    """
+    Error payload when previewing the item failed. Present only on items that could not be evaluated.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
