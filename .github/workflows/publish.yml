@@ -21,7 +21,6 @@ jobs:
   publish:
     if: github.event_name == 'release' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: testpypi-publish
     permissions:
       contents: read
       id-token: write
@@ -76,7 +75,7 @@ jobs:
           python -m pip install 'poetry>=2,<3'
           poetry version "${VERSION/-beta./b}"
           poetry build
-      - name: Upload to TestPyPI
+      - name: Upload Python distributions
         if: github.event_name == 'release' || !inputs.dry_run
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
